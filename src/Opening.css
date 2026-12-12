@@ -1,0 +1,769 @@
+/* ==========================================================================
+   Opening.css — 开场封面：奶油米白背景、蜂蜜黄蛋糕、轻松熊贴纸。
+   ========================================================================== */
+
+/* --- 整屏容器 --- */
+.opening-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 12%, rgba(255, 224, 130, 0.55), transparent 46%),
+        linear-gradient(180deg, #FFF8E7 0%, #FCEFD5 62%, #F8E4C0 100%);
+    transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease-out;
+    transform: translateY(0);
+    opacity: 1;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.slide-up-fade-out {
+    transform: translateY(-100vh);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* --- 背景装饰 --- */
+
+.full-screen-deco {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.deco-shape {
+    opacity: 0;
+    animation-fill-mode: forwards;
+    transform-origin: center center;
+}
+
+.deco-shape.big-circle {
+    opacity: 0.5;
+    animation: slowFloat 20s ease-in-out infinite alternate,
+        moveAcross 35s linear infinite;
+    animation-delay: 1s;
+}
+
+.deco-shape.small-ring {
+    opacity: 0.6;
+    animation: slowRotate 30s linear infinite reverse,
+        gentleDrift 25s ease-in-out infinite;
+    animation-delay: 5s;
+}
+
+.deco-shape.particle-red-1 {
+    animation: floatAndFade 18s ease-in-out infinite alternate,
+        rotateZ 15s linear infinite;
+    animation-delay: 2s;
+    opacity: 0.7;
+}
+
+.deco-shape.particle-white-1 {
+    animation: driftUp 22s ease-in-out infinite,
+        sway 10s ease-in-out infinite alternate;
+    animation-delay: 4s;
+    opacity: 0.6;
+}
+
+.deco-shape.particle-pink-1 {
+    animation: floatAndScale 25s linear infinite,
+        wiggle 7s ease-in-out infinite alternate;
+    animation-delay: 6s;
+    opacity: 0.5;
+}
+
+.deco-shape.particle-red-2 {
+    animation: driftDiagonal 20s ease-in-out infinite alternate,
+        pulseOpacity 3s ease-in-out infinite alternate;
+    animation-delay: 8s;
+    opacity: 0.8;
+}
+
+.deco-shape.particle-white-2 {
+    animation: floatAndFade 23s ease-in-out infinite reverse,
+        rotateZ 18s linear infinite reverse;
+    animation-delay: 10s;
+    opacity: 0.7;
+}
+
+.deco-shape.particle-pink-2 {
+    animation: driftUp 27s ease-in-out infinite reverse,
+        sway 12s ease-in-out infinite alternate;
+    animation-delay: 12s;
+    opacity: 0.4;
+}
+
+.deco-shape.particle-dot-1 {
+    animation: smallSparkle 4s ease-out infinite forwards;
+    animation-delay: 1s;
+    opacity: 0.9;
+}
+
+.deco-shape.particle-dot-2 {
+    animation: smallSparkle 4s ease-out infinite forwards;
+    animation-delay: 2.5s;
+    opacity: 0.8;
+}
+
+.deco-shape.particle-dot-3 {
+    animation: smallSparkle 4s ease-out infinite forwards;
+    animation-delay: 0.5s;
+    opacity: 0.7;
+}
+
+.deco-shape.particle-dot-4 {
+    animation: smallSparkle 4s ease-out infinite forwards;
+    animation-delay: 3.2s;
+    opacity: 0.95;
+}
+
+@keyframes slowFloat {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(6vw, -4vh) scale(1.08);
+    }
+}
+
+@keyframes moveAcross {
+    0% {
+        transform: translateX(-6vw);
+    }
+
+    100% {
+        transform: translateX(6vw);
+    }
+}
+
+@keyframes slowRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes gentleDrift {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: -2vw 2vh;
+    }
+}
+
+@keyframes floatAndFade {
+    0% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(-15vh);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+}
+
+@keyframes rotateZ {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes driftUp {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-20vh);
+    }
+}
+
+@keyframes sway {
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(10vw);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes floatAndScale {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-10vh) scale(1.1);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(2vw, 1vh) rotate(5deg);
+    }
+
+    50% {
+        transform: translate(-1vw, -2vh) rotate(-3deg);
+    }
+
+    75% {
+        transform: translate(3vw, 0.5vh) rotate(2deg);
+    }
+}
+
+@keyframes driftDiagonal {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(10vw, -15vh);
+    }
+}
+
+@keyframes pulseOpacity {
+    0% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.6;
+    }
+}
+
+@keyframes smallSparkle {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
+/* --- 蛋糕 --- */
+
+#CakeWrapper {
+    position: relative;
+    z-index: 3;
+    width: 400px;
+    /* SVG 高 500px，往上提一点，把蛋糕放在封面上方 */
+    margin: -160px auto 0;
+    pointer-events: none;
+}
+
+#cake {
+    display: block;
+    position: relative;
+    margin: 0 auto;
+}
+
+.velas {
+    background: #ffffff;
+    border-radius: 10px;
+    position: absolute;
+    top: 376px;
+    left: 50%;
+    margin-left: -2.4px;
+    margin-top: 0;
+    width: 5px;
+    height: 35px;
+    transform: translateY(-300px);
+    backface-visibility: hidden;
+    animation: in 500ms 6s ease-out forwards;
+}
+
+.velas:after,
+.velas:before {
+    background: rgba(245, 198, 79, 0.55);
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2.22222222px;
+}
+
+.velas:after {
+    top: 25%;
+    left: 0;
+}
+
+.velas:before {
+    top: 45%;
+    left: 0;
+}
+
+.fuego {
+    border-radius: 100%;
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    margin-left: -2.6px;
+    width: 6.66666667px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.fuego:nth-child(1) {
+    animation: fuego 2s 6.5s infinite;
+}
+
+.fuego:nth-child(2) {
+    animation: fuego 1.5s 6.5s infinite;
+}
+
+.fuego:nth-child(3) {
+    animation: fuego 1s 6.5s infinite;
+}
+
+.fuego:nth-child(4) {
+    animation: fuego 0.5s 6.5s infinite;
+}
+
+.fuego:nth-child(5) {
+    animation: fuego 0.2s 6.5s infinite;
+}
+
+@keyframes fuego {
+
+    0%,
+    100% {
+        background: rgba(255, 224, 130, 0.65);
+        box-shadow: 0 0 40px 10px rgba(255, 224, 130, 0.35);
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        background: rgba(245, 170, 60, 0.18);
+        box-shadow: 0 0 40px 20px rgba(255, 224, 130, 0.3);
+        transform: translateY(-20px) scale(0);
+    }
+}
+
+@keyframes in {
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* --- 撒在蛋糕周围的小熊贴纸 --- */
+
+.opening-stickers {
+    position: absolute;
+    inset: 0;
+    /* 不要给这一层 z-index：一旦它自成堆叠上下文，贴纸的
+       mix-blend-mode 就找不到可混合的纸面背景，白底会重新露出来。 */
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.opening-sticker {
+    position: absolute;
+    display: block;
+    object-fit: contain;
+    --rot: 0deg;
+    /* 白底插图直接压进纸面，换成透明 PNG 同样适用 */
+    mix-blend-mode: multiply;
+    filter:
+        drop-shadow(0 0 3px #FFFFFF)
+        drop-shadow(0 0 6px rgba(255, 255, 255, 0.9))
+        drop-shadow(0 6px 8px rgba(139, 90, 43, 0.22));
+    animation: stickerBob 4s ease-in-out infinite alternate;
+    transform: rotate(var(--rot));
+}
+
+@keyframes stickerBob {
+    from {
+        transform: translateY(0) rotate(var(--rot));
+    }
+
+    to {
+        transform: translateY(-10px) rotate(var(--rot));
+    }
+}
+
+.sticker--sleep {
+    width: 116px;
+    top: 9%;
+    left: 4%;
+    --rot: -12deg;
+    animation-duration: 8s;
+}
+
+.sticker--bunny {
+    width: 104px;
+    top: 13%;
+    right: 5%;
+    --rot: 10deg;
+    animation-delay: -1.2s;
+}
+
+.sticker--face {
+    width: 64px;
+    top: 5%;
+    right: 26%;
+    --rot: 6deg;
+    animation-delay: -1.8s;
+}
+
+.sticker--shy {
+    width: 74px;
+    top: 36%;
+    right: 2%;
+    --rot: 8deg;
+    animation-delay: -0.6s;
+}
+
+.sticker--honey {
+    width: 96px;
+    bottom: 9%;
+    left: 6%;
+    --rot: -8deg;
+    animation-delay: -2s;
+}
+
+.sticker--open-arms {
+    width: 108px;
+    bottom: 12%;
+    right: 7%;
+    --rot: 12deg;
+    animation-delay: -1.4s;
+}
+
+.sticker--tape-one {
+    width: 122px;
+    top: 4%;
+    left: 23%;
+    --rot: -16deg;
+    opacity: 0.75;
+}
+
+.sticker--tape-two {
+    width: 112px;
+    bottom: 6%;
+    left: 34%;
+    --rot: 12deg;
+    opacity: 0.75;
+}
+
+/* --- 封面卡片 --- */
+
+.opening-cover {
+    position: fixed;
+    top: 63%;
+    left: 50%;
+    z-index: 5;
+    width: min(520px, calc(100vw - 36px));
+    padding: 22px 24px 18px;
+    transform: translate(-50%, -50%) rotate(-0.8deg);
+    background: #FFFDF6;
+    border: 2px solid #E7D2AE;
+    border-radius: 18px;
+    box-shadow:
+        0 20px 40px rgba(139, 90, 43, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    text-align: center;
+    animation: coverIn 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) 0.5s both;
+}
+
+@keyframes coverIn {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -46%) rotate(-0.8deg) scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-0.8deg) scale(1);
+    }
+}
+
+.opening-cover__tape {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 108px;
+    height: 30px;
+    transform: translateX(-50%) rotate(-3deg);
+    filter: drop-shadow(0 2px 3px rgba(139, 90, 43, 0.22));
+    pointer-events: none;
+}
+
+.opening-cover__tape img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 原图是鼠尾草绿和纸胶带，压淡一点更配奶油底 */
+    filter: saturate(0.45) brightness(1.2);
+    opacity: 0.9;
+}
+
+.opening-eyebrow {
+    margin: 0 0 6px;
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: #B08655;
+}
+
+.opening-title {
+    margin: 0;
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: clamp(1.7rem, 4.4vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.24;
+    color: #8B5A2B;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+.opening-title__emoji {
+    margin-left: 4px;
+    font-size: 0.92em;
+}
+
+.opening-subtitle {
+    max-width: 34em;
+    margin: 10px auto 16px;
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: clamp(0.76rem, 2vw, 0.9rem);
+    line-height: 1.72;
+    color: #7A5632;
+}
+
+.opening-start {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 24px 10px;
+    border: 2px solid #8B5A2B;
+    border-radius: 999px;
+    background: #FFE082;
+    color: #6B4218;
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: clamp(0.88rem, 2.2vw, 1rem);
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 rgba(139, 90, 43, 0.85);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    animation: startPulse 3.2s ease-in-out 1.6s infinite;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.opening-start:hover {
+    transform: translate(-1px, -2px);
+    box-shadow: 5px 6px 0 rgba(139, 90, 43, 0.85);
+}
+
+.opening-start:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 rgba(139, 90, 43, 0.85);
+}
+
+.opening-start:focus-visible {
+    outline: 3px solid #B08655;
+    outline-offset: 3px;
+}
+
+.opening-start__bear {
+    width: 30px;
+    height: auto;
+    mix-blend-mode: multiply;
+    filter: drop-shadow(0 2px 2px rgba(139, 90, 43, 0.3));
+    animation: bearWiggle 2.4s ease-in-out infinite;
+}
+
+@keyframes startPulse {
+    0%,
+    100% {
+        box-shadow: 4px 4px 0 rgba(139, 90, 43, 0.85);
+    }
+
+    50% {
+        box-shadow: 4px 4px 0 rgba(139, 90, 43, 0.85), 0 0 0 8px rgba(255, 224, 130, 0.45);
+    }
+}
+
+@keyframes bearWiggle {
+    0%,
+    100% {
+        transform: rotate(-6deg);
+    }
+
+    50% {
+        transform: rotate(6deg);
+    }
+}
+
+.opening-music-note {
+    margin: 12px 0 0;
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: #A0784A;
+    opacity: 0.85;
+}
+
+/* --- 手机 --- */
+
+@media screen and (max-width: 658px) {
+    #CakeWrapper {
+        width: auto;
+        margin-top: -150px;
+    }
+
+    #cake {
+        width: 160px;
+        height: 400px;
+    }
+
+    .velas {
+        top: 300px;
+        height: 28px;
+    }
+
+    .fuego {
+        top: -16px;
+    }
+
+    .opening-cover {
+        top: 63%;
+        width: min(340px, calc(100vw - 32px));
+        padding: 18px 16px 14px;
+        border-radius: 16px;
+    }
+
+    .opening-title {
+        font-size: clamp(1.35rem, 7vw, 1.75rem);
+    }
+
+    .opening-subtitle {
+        margin: 8px auto 12px;
+        font-size: 0.76rem;
+        line-height: 1.66;
+    }
+
+    .opening-start {
+        gap: 6px;
+        padding: 10px 16px 9px;
+        font-size: 0.84rem;
+    }
+
+    .opening-start__bear {
+        width: 24px;
+    }
+
+    .opening-music-note {
+        margin-top: 9px;
+        font-size: 0.58rem;
+    }
+
+    .sticker--tape-one,
+    .sticker--tape-two,
+    .sticker--shy {
+        display: none;
+    }
+
+    .sticker--sleep {
+        width: 78px;
+        top: 7%;
+        left: 3%;
+    }
+
+    .sticker--bunny {
+        width: 72px;
+        top: 10%;
+        right: 3%;
+    }
+
+    .sticker--face {
+        width: 46px;
+        top: 3%;
+        right: 24%;
+    }
+
+    .sticker--honey {
+        width: 62px;
+        bottom: 6%;
+        left: 4%;
+    }
+
+    .sticker--open-arms {
+        width: 70px;
+        bottom: 8%;
+        right: 4%;
+    }
+}
+
+@media screen and (max-width: 658px) and (max-height: 700px) {
+    #CakeWrapper {
+        margin-top: -170px;
+    }
+
+    .opening-cover {
+        top: 64%;
+    }
+
+    .opening-subtitle {
+        line-height: 1.6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .deco-shape,
+    .opening-sticker,
+    .opening-start,
+    .opening-start__bear {
+        animation: none;
+    }
+}

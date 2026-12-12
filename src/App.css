@@ -1,0 +1,1023 @@
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 轻松熊色系：奶油米白 + 蜂蜜黄 + 暖焦糖棕 */
+    --color-cream: #FFF8E7;
+    --color-cream-deep: #FCEFD5;
+    --color-paper: #FFFDF6;
+    --color-honey: #FFE082;
+    --color-honey-deep: #F5C64F;
+    --color-caramel: #8B5A2B;
+    --color-caramel-soft: #B08655;
+    --color-ink: #5A3A1B;
+    --color-line: #E7D2AE;
+
+    /* 旧变量名保留，组件里仍在引用 */
+    --color-pink: #FFF8E7;
+    --color-white: #FFFDF6;
+    --color-black: #8B5A2B;
+    --color-text-pink: #FFE082;
+    --color-heart: #E8A33D;
+    --color-bg-letter: #FFF8E7;
+    --color-border: #E7D2AE;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    position: relative;
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background-image: linear-gradient(var(--color-cream), var(--color-cream));
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+}
+
+#wrapper {
+    position: relative;
+    background-color: transparent;
+    /* 手账格线换成淡淡的蜂蜜色 */
+    background-image: linear-gradient(0deg, transparent 24%, rgba(255, 224, 130, 0.5) 25%, rgba(255, 224, 130, 0.5) 26%, transparent 27%, transparent 74%, rgba(255, 224, 130, 0.5) 75%, rgba(255, 224, 130, 0.5) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(255, 224, 130, 0.5) 25%, rgba(255, 224, 130, 0.5) 26%, transparent 27%, transparent 74%, rgba(255, 224, 130, 0.5) 75%, rgba(255, 224, 130, 0.5) 76%, transparent 77%, transparent);
+    height: 100vh;
+    height: 100dvh;
+    background-size: 80px 80px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.flag__birthday {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-200px);
+    animation: translateYFlag 1.5s calc(2s * var(--home-speed, 1)) forwards;
+}
+
+.flag__birthday img {
+    /* 粉色小旗调成蜂蜜色 */
+    filter: hue-rotate(58deg) saturate(0.85) brightness(1.04);
+}
+
+@keyframes translateYFlag {
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+.flag__birthday .flag__left {
+    transform: rotate(-10deg) translate(-20px, 30px);
+}
+
+.flag__birthday .flag__right {
+    transform: rotate(10deg) translate(20px, 30px) scaleX(-1);
+}
+
+.content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    padding-top: 3rem;
+}
+
+.content .left,
+.content .right {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.content .left {
+    width: 40%;
+}
+
+.content .right {
+    width: 60%;
+}
+
+.left .btn {
+    transform: scale(0);
+    animation: scaleCricle 2s calc(16s * var(--home-speed, 1)) forwards ease-in-out;
+}
+
+#btn__letter {
+    margin-top: 30px;
+    background-color: var(--color-honey);
+    outline: none;
+    padding: 5px 15px;
+    border-radius: 50px;
+    border: 3px solid var(--color-caramel);
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--color-caramel);
+    cursor: pointer;
+    z-index: 2;
+    transform: scale(1);
+    transition: all .5s ease-in-out;
+}
+
+#FromRexon {
+    margin-top: 30px;
+    background-color: var(--color-honey);
+    outline: none;
+    padding: 5px 15px;
+    border-radius: 50px;
+    border: 3px solid var(--color-caramel);
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--color-caramel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transform: scale(1);
+    transition: all .5s ease-in-out;
+}
+
+#btn__letter:active {
+    transform: scale(0.9);
+}
+
+#btn__letter:hover {
+    border-color: var(--color-caramel);
+    background-color: var(--color-honey-deep);
+    color: #6B4218;
+    box-shadow: rgba(139, 90, 43, 0.28) 0px 3px 8px;
+}
+
+#FromRexon:hover {
+    border-color: var(--color-caramel);
+    background-color: var(--color-honey-deep);
+    color: #6B4218;
+    box-shadow: rgba(139, 90, 43, 0.28) 0px 3px 8px;
+}
+
+#FromRexon:hover svg {
+    animation: rotateHeart 1s infinite linear;
+}
+
+#btn__letter:hover svg {
+    animation: rotateHeart 1s infinite linear;
+}
+
+#FromRexon a {
+    color: inherit;
+    text-decoration: none;
+}
+
+@keyframes rotateHeart {
+
+    0%,
+    50%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(12deg);
+    }
+
+    75% {
+        transform: rotate(-12deg);
+    }
+}
+
+.title {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 5.2rem;
+    flex-direction: column;
+    line-height: 120%;
+    perspective: 1000px;
+}
+
+.title .happy,
+.title .birthday {
+    position: relative;
+    text-shadow: 4px 4px var(--color-caramel),
+        -4px 4px var(--color-caramel),
+        4px -4px var(--color-caramel),
+        -4px -4px var(--color-caramel),
+        4px 8px 0 var(--color-caramel);
+    font-weight: 400;
+    display: flex;
+    justify-content: center;
+}
+
+.title .happy {
+    color: var(--color-white);
+}
+
+.title .happy span,
+.title .birthday span {
+    transform: translateY(50px);
+    opacity: 0;
+    visibility: hidden;
+    animation: txtTranslateY .5s var(--t) forwards;
+}
+
+@keyframes txtTranslateY {
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.title .birthday {
+    color: var(--color-honey);
+}
+
+.title .hat {
+    position: absolute;
+    right: 45px;
+    top: -350px;
+    transform: rotate(-40deg);
+    z-index: -1;
+    animation: topHat 4s calc(7s * var(--home-speed, 1)) forwards ease;
+}
+
+.title .hat img {
+    filter: hue-rotate(28deg) saturate(0.9) brightness(1.05);
+}
+
+@keyframes topHat {
+
+    20%,
+    30% {
+        top: -30px;
+        transform-origin: left;
+        transform: rotate(-40deg);
+    }
+
+    35%,
+    100% {
+        top: -30px;
+        transform: rotate(0deg);
+    }
+}
+
+.date__of__birth,
+.name {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--color-honey);
+    border-radius: 50px;
+    margin-top: 20px;
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--color-caramel);
+}
+
+.date__of__birth {
+    border: 3px solid var(--color-caramel);
+    position: relative;
+    transform: translateY(-100px);
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+    width: 0px;
+    --date-w: 320px;
+    --date-h: 50px;
+    animation: dateOfBirth 3s calc(9s * var(--home-speed, 1)) forwards;
+}
+
+@keyframes dateOfBirth {
+
+    20%,
+    40% {
+        width: 0px;
+        height: 0;
+        transform: translateY(0px);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    45% {
+        transform: translateY(0px);
+        opacity: 1;
+        visibility: visible;
+        width: var(--date-w);
+        height: 0px;
+    }
+
+    50%,
+    100% {
+        transform: translateY(0px);
+        opacity: 1;
+        visibility: visible;
+        width: var(--date-w);
+        height: var(--date-h, 50px);
+    }
+}
+
+.date__of__birth span,
+.name span {
+    font-weight: 400;
+    margin: 0px 24px;
+}
+
+.date__of__birth span {
+    font-size: 1.12rem;
+    white-space: nowrap;
+}
+
+.right .box__account {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    transform: translateY(700px);
+    animation: topBoxImage 4s calc(7s * var(--home-speed, 1)) forwards ease-in;
+}
+
+@keyframes topBoxImage {
+    to {
+        transform: translateY(0);
+    }
+}
+
+.cricle {
+    position: absolute;
+    top: 20px;
+    right: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0);
+    animation: scaleCricle 3s calc(15s * var(--home-speed, 1)) forwards ease-in-out;
+}
+
+@keyframes scaleCricle {
+    0% {
+        transform: scale(0);
+    }
+
+    10% {
+        transform: scale(1.3);
+    }
+
+    20% {
+        transform: scale(0.7);
+    }
+
+    30%,
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+.text__cricle {
+    width: 100px;
+    height: 100px;
+    background-color: var(--color-honey);
+    /* A soft paper texture keeps the small rotating text from looking flat. */
+    background-image: url('/stickers/paper-light.webp'), radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.7), transparent 62%);
+    background-size: cover;
+    background-blend-mode: multiply;
+    border-radius: 50%;
+    border: 5px solid var(--color-caramel);
+    box-shadow: 0 6px 14px rgba(139, 90, 43, 0.2), inset 0 0 14px rgba(139, 90, 43, 0.18);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: rotateCricle 8s linear infinite;
+}
+
+.cricle-center {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--color-caramel);
+    background: radial-gradient(circle at 35% 28%, #fffdf6, #ffe082 72%, #f5c64f);
+    box-shadow: 0 3px 7px rgba(139, 90, 43, 0.25);
+}
+
+.cricle-center svg {
+    width: 20px;
+    height: 20px;
+    animation: scaleHeart 1s infinite linear;
+}
+
+@keyframes rotateCricle {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.text__cricle span {
+    top: 0%;
+    left: 50%;
+    position: absolute;
+    transform: rotate(calc(var(--i) * 45deg));
+    transform-origin: 0 45px;
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: #6B4218;
+}
+
+.fa-heart {
+    color: var(--color-heart);
+    filter: drop-shadow(0 0 3px var(--color-heart));
+    animation: scaleHeart 1s infinite linear;
+}
+
+.cricle .fa-heart {
+    position: absolute;
+    transform: scale(0.85);
+}
+
+@keyframes scaleHeart {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.right .balloon_one {
+    position: absolute;
+    top: -70px;
+    left: -70px;
+    animation: balloon1 2s infinite linear;
+    pointer-events: none;
+}
+
+.right .balloon_one img,
+.right .balloon_two img {
+    /* 粉色气球调成蜂蜜色 */
+    filter: hue-rotate(62deg) saturate(0.8) brightness(1.06);
+}
+
+@keyframes balloon1 {
+
+    0%,
+    50%,
+    100% {
+        transform-origin: bottom right;
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform-origin: bottom right;
+        transform: rotate(3deg);
+    }
+
+    75% {
+        transform-origin: bottom right;
+        transform: rotate(-3deg);
+    }
+}
+
+.right .balloon_two {
+    position: absolute;
+    top: 170px;
+    right: -65px;
+    z-index: -1;
+    transform: rotate(10deg);
+    animation: balloon2 2s infinite linear;
+    pointer-events: none;
+}
+
+@keyframes balloon2 {
+
+    0%,
+    50%,
+    100% {
+        transform-origin: bottom left;
+        transform: rotate(10deg);
+    }
+
+    25% {
+        transform-origin: bottom left;
+        transform: rotate(7deg);
+    }
+
+    75% {
+        transform-origin: bottom left;
+        transform: rotate(13deg);
+    }
+}
+
+.decorate_star {
+    position: absolute;
+    transform: scale(0);
+    background-color: var(--color-caramel-soft);
+    clip-path: polygon(0 50%, 35% 35%, 50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%);
+    animation: scaleCricle 3s var(--t) forwards,
+        scaleStar 2s calc(16s * var(--home-speed, 1)) infinite ease-in-out;
+}
+
+.decorate_star.star1 {
+    width: 20px;
+    height: 20px;
+    top: 75px;
+    left: 300px;
+}
+
+.decorate_star.star2 {
+    width: 15px;
+    height: 20px;
+    top: 35px;
+    right: 360px;
+}
+
+.decorate_star.star3 {
+    width: 14px;
+    height: 14px;
+    top: 290px;
+    left: 630px;
+}
+
+.decorate_star.star4 {
+    width: 18px;
+    height: 18px;
+    bottom: 60px;
+    left: 35px;
+}
+
+.decorate_star.star5 {
+    width: 16px;
+    height: 18px;
+    bottom: 140px;
+    left: 500px;
+}
+
+@keyframes scaleStar {
+    25% {
+        transform: scale(0.8);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.decorate_bottom {
+    position: absolute;
+    right: 0;
+    bottom: -10px;
+}
+
+.decorate_bottom img {
+    /* 原来的粉色装饰调成蜂蜜奶油色 */
+    filter: hue-rotate(48deg) saturate(0.7) brightness(1.06);
+}
+
+.decorate_flower--one {
+    position: absolute;
+    top: 250px;
+    left: 50px;
+    transform: scale(0);
+    animation: scaleCricle 3s var(--t) forwards ease-in-out;
+}
+
+.decorate_flower--two {
+    position: absolute;
+    top: 225px;
+    left: 540px;
+    transform: scale(0);
+    animation: scaleCricle 3s var(--t) forwards ease-in-out;
+}
+
+.decorate_flower--three {
+    position: absolute;
+    top: 150px;
+    right: 235px;
+    transform: scale(0);
+    animation: scaleCricle 3s var(--t) forwards ease-in-out;
+}
+
+.smiley__icon {
+    position: absolute;
+    bottom: 180px;
+    left: 600px;
+    transform: scale(0);
+    animation: scaleCricle 3s calc(15s * var(--home-speed, 1)) forwards ease-in-out;
+}
+
+#copy {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+}
+
+#copy a {
+    text-decoration: none;
+    color: #191919d7;
+}
+
+#copy p {
+    color: #4275ff;
+    text-align: center;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@keyframes phoneBtnIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.86);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   手机竖屏
+   -------------------------------------------------------------------------- */
+
+@media screen and (max-width: 658px) {
+
+    .flag__birthday img {
+        width: 300px;
+    }
+
+    .flag__birthday .flag__left {
+        transform: rotate(-10deg) translate(-105px, 3px);
+    }
+
+    .flag__birthday .flag__right {
+        transform: rotate(10deg) translate(-96px, 34px) scaleX(-1);
+    }
+
+    #wrapper {
+        height: 100dvh;
+    }
+
+    .content {
+        width: 100%;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 10px;
+        align-items: center;
+        /* Leave real room for the little letter at the bottom. */
+        height: calc(100dvh - 210px);
+        padding-top: 0.75rem;
+    }
+
+    .content .left,
+    .content .right {
+        width: 100%;
+    }
+
+    .title {
+        position: relative;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        font-size: 2.35rem;
+        letter-spacing: 3px;
+        line-height: 145%;
+        flex-direction: column;
+        perspective: 1000px;
+    }
+
+    .title .happy,
+    .title .birthday {
+        text-shadow: 2px 2px var(--color-caramel),
+            -2px 2px var(--color-caramel),
+            2px -2px var(--color-caramel),
+            -2px -2px var(--color-caramel),
+            2px 4px 0 var(--color-caramel);
+    }
+
+    .title .hat {
+        position: absolute;
+        right: -60px;
+        top: -38px !important;
+        transform: rotate(-40deg);
+        z-index: -1;
+        animation: topHat 4s calc(7s * var(--home-speed, 1)) forwards ease;
+    }
+
+    .title .hat img {
+        width: 88px;
+    }
+
+    .date__of__birth {
+        --date-w: min(262px, 72vw);
+        --date-h: 42px;
+        margin-top: 10px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .date__of__birth span {
+        font-size: 0.88rem;
+        margin: 0 8px;
+    }
+
+    .date__of__birth svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+    }
+
+    .cricle {
+        position: absolute;
+        top: -6px;
+        right: 2px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transform: scale(0);
+        animation: scaleCricle 3s calc(15s * var(--home-speed, 1)) forwards ease-in-out;
+    }
+
+    .text__cricle {
+        width: 72px;
+        height: 72px;
+        border-width: 4px;
+    }
+
+    .text__cricle span {
+        transform-origin: 0 32px;
+        font-size: 0.52rem;
+    }
+
+    .cricle-center {
+        width: 30px;
+        height: 30px;
+    }
+
+    .cricle-center svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .right .balloon_one {
+        position: absolute;
+        top: -14px;
+        left: -4px;
+        rotate: -20deg;
+        animation: balloon1 2s infinite linear;
+    }
+
+    .right .balloon_one img {
+        width: 54px !important;
+    }
+
+    .right .balloon_two {
+        position: absolute;
+        top: 52px;
+        right: -6px;
+    }
+
+    .right .balloon_two img {
+        width: 54px !important;
+    }
+
+    .decorate_flower--one {
+        top: 90px;
+        left: 40px;
+    }
+
+    .decorate_flower--two {
+        top: 500px;
+        left: 18px;
+    }
+
+    .decorate_flower--three {
+        top: 290px;
+        right: 20px;
+    }
+
+    .decorate_star.star1 {
+        top: 40px;
+        left: 170px;
+    }
+
+    .decorate_star.star2 {
+        top: 10px;
+        right: 18px;
+    }
+
+    .decorate_star.star3 {
+        top: 260px;
+        left: 24px;
+    }
+
+    .decorate_star.star4 {
+        bottom: 45px;
+        left: 28px;
+    }
+
+    .decorate_star.star5 {
+        bottom: 120px;
+        left: 500px;
+    }
+
+    .smiley__icon {
+        bottom: 290px;
+        left: 8px;
+        width: 40px;
+    }
+
+    /* Gentle scale-in without a scale(0) gate — the buttons stay tappable. */
+    .content .left .btn {
+        animation: phoneBtnIn 0.55s calc(6s * var(--home-speed, 1)) both ease-out;
+        transform: none;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .btn {
+        width: 100%;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #btn__letter,
+    #FromRexon {
+        position: relative;
+        z-index: 3;
+        margin-top: 8px;
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 42px;
+        padding: 7px 8px;
+        border-width: 2px;
+        font-size: 0.74rem;
+        line-height: 1;
+    }
+
+    .btn .mail,
+    #FromRexon a {
+        gap: 4px;
+        font-size: 0.74rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    .btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    /* The little envelope sticks to the bottom-left and sits above the page. */
+    .smallLetter {
+        bottom: 4px !important;
+        left: -4px !important;
+        width: auto;
+        translate: none !important;
+        display: block;
+        pointer-events: none;
+        z-index: 5;
+    }
+}
+
+@media screen and (max-width: 658px) and (max-height: 700px) {
+
+    .content {
+        height: calc(100dvh - 196px);
+        gap: 8px;
+        padding-top: 0.4rem;
+    }
+
+    .title {
+        font-size: 2.05rem;
+        letter-spacing: 3px;
+    }
+
+    .date__of__birth {
+        --date-w: min(240px, 74vw);
+        --date-h: 38px;
+        margin-top: 6px;
+    }
+
+    .date__of__birth span {
+        font-size: 0.86rem;
+    }
+
+    .text__cricle {
+        width: 62px;
+        height: 62px;
+    }
+
+    .text__cricle span {
+        transform-origin: 0 27px;
+        font-size: 0.46rem;
+    }
+
+    .cricle-center {
+        width: 26px;
+        height: 26px;
+    }
+
+    .right .balloon_one img,
+    .right .balloon_two img {
+        width: 46px !important;
+    }
+
+    #btn__letter,
+    #FromRexon {
+        min-height: 38px;
+        font-size: 0.7rem;
+    }
+}
+
+/* --- 小信封的入场动画 --- */
+@keyframes popInAndFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(140px) scale(0.92);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(24px) scale(1)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0px) scale(1);
+    }
+}
+
+.small-rajib-letter {
+    opacity: 0;
+    animation: popInAndFloat 0.8s ease-out calc(16s * var(--home-speed, 1)) forwards;
+    transform: translateY(140px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .flag__birthday,
+    .left .btn,
+    .right .box__account,
+    .title .happy span,
+    .title .birthday span,
+    .date__of__birth,
+    .cricle,
+    .small-rajib-letter {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+    }
+}
+
+/* 超窄屏（≤360px）：让装饰退到边上，别压住标题和签文 */
+@media screen and (max-width: 360px) {
+    .cricle {
+        display: none;
+    }
+
+    .decorate_star.star1 {
+        top: 12px;
+        left: auto;
+        right: 96px;
+    }
+
+    .decorate_star.star4,
+    .decorate_star.star5,
+    .decorate_flower--two,
+    .smiley__icon {
+        display: none;
+    }
+
+    .title {
+        font-size: 2.1rem;
+    }
+
+    #btn__letter,
+    #FromRexon {
+        font-size: 0.7rem;
+    }
+
+    .btn .mail,
+    #FromRexon a {
+        font-size: 0.7rem;
+    }
+}

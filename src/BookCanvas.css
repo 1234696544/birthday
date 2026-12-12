@@ -1,0 +1,832 @@
+.boxMail {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(145deg, #5A3A1B 0%, #3A240E 55%, #4A2F15 100%);
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s;
+    z-index: 100000000;
+}
+
+.boxMail .crossAll {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    padding: 10px 25px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    color: #FFF8E7;
+    z-index: 999;
+}
+
+.boxMail .crossAll:focus-visible {
+    outline: 2px solid #FFF8E7;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.boxMail .boxMail-container {
+    --mail-scale: 1;
+    position: absolute;
+    width: 750px;
+    height: 500px;
+    display: flex;
+    margin: 0;
+    /* 缩放值由 BookCanvas.jsx 按视口实测后写入，CSS 只负责应用。 */
+    transform: scale(var(--mail-scale));
+    transform-origin: center center;
+    filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55));
+    -webkit-perspective: 2000px;
+    perspective: 2000px;
+}
+
+.boxMail .boxMail-container:hover {
+    transform: rotate(-5deg) scale(var(--mail-scale));
+    filter: drop-shadow(0 0 10px #FFE082);
+}
+
+/* Flip around the page's left edge without shifting it out of the notebook.
+   The cover stays inside the container on desktop and phones. */
+.boxMail .boxMail-container.book-open .card1 {
+    transform: rotateY(-105deg);
+}
+
+@media (hover: hover) {
+    .boxMail .boxMail-container:hover .card1 {
+        transform: rotateY(-105deg);
+    }
+}
+
+.boxMail .boxMail-container .card1,
+.boxMail .boxMail-container .card2 {
+    /* Closed: both pages sit centred. Open: cover flips left in place. */
+    position: absolute;
+    top: 0;
+    left: 25%;
+    width: 50%;
+    height: 100%;
+    transform: none;
+    border: 1px solid rgba(90, 58, 27, 0.5);
+}
+
+/* --- Card 1 Container Styles --- */
+
+.boxMail .boxMail-container .card1 {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    /* 奶油米白到蜂蜜黄的硬壳封面 */
+    background: linear-gradient(135deg, #FFF8E7 0%, #FFE9AE 55%, #F7D27C 100%);
+    color: #5A3A1B;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 2px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.boxMail-container .card1 {
+    z-index: 2;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    /* Maintained transition for a high-quality flip */
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- 封面上的小熊贴纸 --- */
+
+.boxMail .boxMail-container .card1 .userImg {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background-color: #FFFDF6;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #FFE082;
+    cursor: pointer;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(255, 224, 130, 0.85);
+    animation: floatImage 4s ease-in-out infinite;
+    z-index: 3;
+}
+
+.boxMail .boxMail-container .card1 .userImg img {
+    position: absolute;
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Text Styling --- */
+
+.boxMail .boxMail-container .card1 .cover-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+    transform: rotate(-2deg);
+    z-index: 3;
+    color: #5A3A1B;
+}
+
+.boxMail .boxMail-container .card1 .username {
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+.boxMail .boxMail-container .card1 .cover-title {
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 36px;
+    width: 100%;
+    text-align: center;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    margin: 0;
+    color: #8B5A2B;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.8),
+        0 0 15px rgba(255, 255, 255, 0.7);
+    animation: pulseGlowHoney 3s infinite alternate;
+}
+
+.boxMail .boxMail-container .card1 .cover-subtitle {
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    margin-top: 12px;
+    opacity: 0.9;
+    color: #7A5632;
+}
+
+/* --- Sparkle background --- */
+
+.boxMail .boxMail-container .card1 .card1-decoration-sparkle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.2;
+    z-index: 0;
+    background: repeating-linear-gradient(45deg,
+            rgba(255, 255, 255, 0.15),
+            rgba(255, 255, 255, 0.15) 8px,
+            transparent 8px,
+            transparent 16px);
+    animation: shimmer 15s linear infinite;
+}
+
+/* --- SVG Decoration Styles --- */
+
+.boxMail .boxMail-container .card1 .deco-shape {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    z-index: 1;
+    opacity: 0.8;
+    transition: all 0.5s;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.2));
+}
+
+.boxMail .boxMail-container .card1 .deco-shape.top-right-star {
+    top: 20px;
+    right: 20px;
+    animation: slowSpin 15s linear infinite;
+}
+
+.boxMail .boxMail-container .card1 .deco-shape.top-right-star polygon {
+    fill: rgba(255, 255, 255, 0.7);
+}
+
+.boxMail .boxMail-container .card1 .deco-shape.bottom-left-ring {
+    bottom: 30px;
+    left: 20px;
+    animation: rotateOscillate 10s ease-in-out infinite alternate;
+}
+
+.boxMail .boxMail-container .card1 .deco-shape.bottom-left-ring circle:first-child {
+    stroke: rgba(255, 255, 255, 0.8);
+}
+
+.boxMail .boxMail-container .card1 .deco-shape.bottom-left-ring circle:last-child {
+    fill: rgba(255, 224, 130, 0.35);
+}
+
+/* Hover effect: make the decorations slightly fade when the book is open/hovered */
+.boxMail .boxMail-container:hover .card1 .deco-shape {
+    opacity: 0.5;
+}
+
+/* --- Keyframes --- */
+
+@keyframes floatImage {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlowHoney {
+    0% {
+        text-shadow: 0 0 5px #FFE082, 0 0 10px #FFE082, 0 0 15px #FFF8E7;
+    }
+
+    100% {
+        text-shadow: 0 0 10px #FFE082, 0 0 20px #F5C64F, 0 0 30px #FFF8E7;
+    }
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 100% 100%;
+    }
+}
+
+@keyframes slowSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rotateOscillate {
+    0% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+
+    100% {
+        transform: rotate(-5deg);
+    }
+}
+
+/* =========================================
+   PREMIUM SCRAPBOOK NOTEBOOK COVER
+========================================= */
+
+.boxMail .boxMail-container .card1 {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    color: #6B4218;
+
+    /* Hardcover honey texture */
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(255, 255, 255, .55), transparent 45%),
+        radial-gradient(ellipse at 80% 85%, rgba(255, 255, 255, .28), transparent 45%),
+        linear-gradient(145deg, #FFF3CC 0%, #FFE082 48%, #F2C766 100%);
+
+    border: 1px solid #D9A94F;
+    border-right: 4px solid #D9A94F;
+
+    box-shadow:
+        inset 5px 0 12px rgba(255, 255, 255, .45),
+        inset -5px 0 12px rgba(139, 90, 43, .12),
+        5px 0 15px rgba(0, 0, 0, .16);
+
+    /* Keep the cover painted after it flips past 90deg; hiding the back
+       made it look like it vanished. */
+    backface-visibility: visible;
+}
+
+/* Plain inside cover shown once the front has flipped open. */
+.boxMail .boxMail-container .card1::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    background: linear-gradient(135deg, #FFEFC4 0%, #FFF8E7 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease 0.2s;
+}
+
+.boxMail .boxMail-container.book-open .card1::after {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .boxMail .boxMail-container:hover .card1::after {
+        opacity: 1;
+    }
+}
+
+/* Fine cover texture */
+.boxMail .boxMail-container .card1::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            rgba(255,255,255,.3) 1px,
+            transparent 2px,
+            transparent 5px
+        );
+
+    z-index: 0;
+}
+
+/* Inner decorative border */
+.notebook-inner-border {
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px rgba(139, 90, 43, .12);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Notebook spine */
+.notebook-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 22px;
+    height: 100%;
+    z-index: 4;
+
+    background: linear-gradient(
+        90deg,
+        #A9784C,
+        #E0BE86 35%,
+        #F6DFAE 75%,
+        #C79A60
+    );
+
+    border-right: 1px solid rgba(139, 90, 43,.3);
+    box-shadow: 3px 0 7px rgba(139, 90, 43,.15);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.notebook-spine span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #FFF8E7;
+    border: 1px solid #B08655;
+    box-shadow:
+        inset 1px 1px 2px rgba(0,0,0,.2),
+        0 1px 2px rgba(255,255,255,.6);
+}
+
+/* Cover content */
+.boxMail .boxMail-container .card1 .cover-text-wrapper {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    width: 85%;
+    margin: 0 0 18px 12px;
+    transform: rotate(-1deg);
+}
+
+.cover-eyebrow {
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #A0703C;
+    margin-bottom: 15px;
+}
+
+.boxMail .boxMail-container .card1 .username {
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #6B4218;
+    margin-bottom: 10px;
+}
+
+.boxMail .boxMail-container .card1 .username .underline {
+    display: block;
+    width: 65%;
+    height: 2px;
+    margin: 7px auto 0;
+    background: #C79A60;
+    border-radius: 10px;
+}
+
+.boxMail .boxMail-container .card1 .cover-title {
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 36px;
+    font-weight: 400;
+    width: 100%;
+    text-align: center;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    margin: 0;
+
+    color: #8B5A2B;
+    text-shadow: 2px 3px 0 rgba(255,255,255,.65);
+    animation: none;
+}
+
+.boxMail .boxMail-container .card1 .cover-subtitle {
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    margin-top: 12px;
+    color: #8A6334;
+    letter-spacing: 1px;
+}
+
+/* 贴纸相框 */
+.boxMail .boxMail-container .card1 .userImg {
+    position: relative;
+    z-index: 3;
+
+    width: 105px;
+    height: 105px;
+    padding: 6px;
+
+    background: #fffdf6;
+    border-radius: 3px;
+    border: 1px solid #E7D2AE;
+
+    transform: rotate(4deg);
+
+    box-shadow:
+        0 5px 12px rgba(139, 90, 43,.18),
+        0 1px 3px rgba(0,0,0,.1);
+
+    margin: 0 0 12px 12px;
+}
+
+.boxMail .boxMail-container .card1 .userImg img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    border-radius: 1px;
+    mix-blend-mode: multiply;
+}
+
+/* Decorative tape */
+.notebook-tape {
+    position: absolute;
+    top: 25px;
+    right: 45px;
+    width: 75px;
+    height: 22px;
+    z-index: 5;
+
+    background: rgba(255,245,211,.65);
+    transform: rotate(35deg);
+
+    box-shadow: 0 2px 4px rgba(0,0,0,.08);
+    backdrop-filter: blur(2px);
+}
+
+/* Small handwritten label */
+.notebook-label {
+    position: absolute;
+    bottom: 35px;
+    right: 28px;
+    z-index: 3;
+
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    color: #A0703C;
+    transform: rotate(-4deg);
+}
+
+/* Sparkle texture */
+.boxMail .boxMail-container .card1 .card1-decoration-sparkle {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: .16;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(#fff 1px, transparent 1px);
+
+    background-size: 18px 18px;
+}
+
+/* Decorative shapes */
+.boxMail .boxMail-container .card1 .deco-shape {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    z-index: 2;
+    color: rgba(255,255,255,.8);
+    filter: drop-shadow(0 2px 3px rgba(160,110,50,.15));
+}
+
+.boxMail .boxMail-container .card1 .deco-shape.top-right-star {
+    top: 70px;
+    right: 27px;
+    animation: slowSpin 18s linear infinite;
+}
+
+.boxMail .boxMail-container .card1 .deco-shape.bottom-left-ring {
+    bottom: 65px;
+    left: 30px;
+    width: 30px;
+    height: 30px;
+    animation: rotateOscillate 8s ease-in-out infinite alternate;
+}
+
+.cover-page-number {
+    position: absolute;
+    bottom: 17px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: rgba(139, 90, 43,.6);
+}
+
+
+/* --- Card 2: The Outer Page Wrapper (Clean background/page texture) --- */
+.boxMail .boxMail-container .card2 {
+    position: absolute;
+    top: 0;
+    left: 25%;
+    z-index: 1;
+    width: 50%;
+    height: 100%;
+    transform: none;
+    /* Warm ruled paper so the letter reads like a real notebook page. */
+    background-color: #FFF8E7;
+    background-image:
+        linear-gradient(90deg, transparent 0 38px, rgba(139, 90, 43, 0.32) 38px 39px, transparent 39px),
+        repeating-linear-gradient(180deg, transparent 0 31px, rgba(139, 90, 43, 0.14) 31px 32px);
+    border-radius: 3px 10px 10px 3px;
+    transform-style: preserve-3d;
+    transform-origin: left;
+    transition: all 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: inset 8px 0 18px rgba(139, 90, 43, 0.16), 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* --- The inner page (the lifted note/content) --- */
+.boxMail .boxMail-container .card2 .card2-content {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-color: transparent;
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #5A3A1B;
+    border-radius: 10px;
+    padding: 25px 26px 25px 52px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Lift the inner page when the cover is flipped open (hover or tap). */
+.boxMail .boxMail-container.book-open .card2-content,
+.boxMail .boxMail-container:hover .card2-content {
+    transform: translate(12px, 12px);
+    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.4),
+        -2px -2px 8px rgba(255, 255, 255, 0.1);
+}
+
+/* --- H3: The small heading --- */
+.boxMail .boxMail-container .card2 h3 {
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 0 0 10px 0;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 15px;
+    color: #8B5A2B;
+    text-shadow: none;
+    border-bottom: 3px dashed rgba(139, 90, 43, 0.35);
+}
+
+/* --- H2: The main message content --- */
+.boxMail .boxMail-container .card2 .card2-message-text {
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 10px 0;
+    font-size: 19px;
+    line-height: 1.72;
+    flex-grow: 1;
+    overflow-y: auto;
+    color: #5A3A1B;
+    text-shadow: none;
+}
+
+.boxMail .boxMail-container .card2 .signature {
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #8B5A2B;
+    margin-top: 12px;
+    text-align: right;
+    text-shadow: none;
+}
+
+/* Scrollbar for the message (for when it overflows) */
+.boxMail .boxMail-container .card2 .card2-message-text::-webkit-scrollbar {
+    width: 6px;
+}
+
+.boxMail .boxMail-container .card2 .card2-message-text::-webkit-scrollbar-thumb {
+    background-color: rgba(139, 90, 43, 0.35);
+    border-radius: 3px;
+}
+
+/* Decoration Element (optional subtle texture) */
+.boxMail .boxMail-container .card2 .card2-content .card2-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.1) 1%, transparent 5%),
+        radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.1) 1%, transparent 5%);
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+/* Corner Ribbon Effect */
+.boxMail .boxMail-container .card2 .card2-content .corner-ribbon {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 20px solid transparent;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.boxMail .boxMail-container .card2 .card2-content .corner-ribbon.top-left {
+    top: 0;
+    left: 0;
+    border-top-color: rgba(139, 90, 43, 0.5);
+    border-left-color: rgba(139, 90, 43, 0.5);
+    border-bottom-color: transparent;
+    border-right-color: transparent;
+}
+
+.boxMail .boxMail-container .card2 .card2-content .corner-ribbon.bottom-right {
+    bottom: 0;
+    right: 0;
+    border-bottom-color: rgba(139, 90, 43, 0.25);
+    border-right-color: rgba(139, 90, 43, 0.25);
+    border-top-color: transparent;
+    border-left-color: transparent;
+}
+
+/* Subtle Confetti Dots Background Layer */
+.boxMail .boxMail-container .card2 .card2-content .confetti-dots {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.2;
+    background:
+        radial-gradient(circle at 10% 20%, #fff 2px, transparent 0),
+        radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.8) 2px, transparent 0),
+        radial-gradient(circle at 50% 90%, rgba(245, 198, 79, 0.7) 1px, transparent 0),
+        radial-gradient(circle at 30% 60%, rgba(139, 90, 43, 0.3) 1px, transparent 0),
+        radial-gradient(circle at 70% 10%, rgba(245, 198, 79, 0.7) 2px, transparent 0);
+    background-size: 50px 50px;
+    transform: rotate(1deg);
+}
+
+
+@media screen and (max-width: 658px) {
+    .boxMail .boxMail-container {
+        position: absolute;
+        width: 650px;
+        height: 450px;
+        display: flex;
+        margin: 0;
+        /* 手机上换成更窄的版心，缩放比照样由 JS 实测 */
+        transform-origin: center center;
+        -webkit-perspective: 2000px;
+        perspective: 2000px;
+    }
+
+    .boxMail .boxMail-container:hover {
+        transform: rotate(-5deg) scale(var(--mail-scale));
+        filter: drop-shadow(0 0 10px #FFE082);
+    }
+
+    .boxMail .boxMail-container .card2 h3 {
+        font-size: 26px;
+        margin-bottom: 12px;
+    }
+
+    .boxMail .boxMail-container .card2 .card2-message-text {
+        padding: 8px 0;
+        font-size: 22px;
+        line-height: 1.78;
+        flex-grow: 1;
+        overflow-y: auto;
+        text-shadow: none;
+    }
+
+    .boxMail .boxMail-container .card2 .signature {
+        font-size: 19px;
+        line-height: 1.5;
+    }
+
+    .boxMail .boxMail-container .card1 .cover-title {
+        font-size: 40px;
+    }
+
+    .boxMail .boxMail-container .card1 .userImg {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Real-notebook details: binder rings, spine shadow, washi tape and a label.
+   -------------------------------------------------------------------------- */
+
+.boxMail .boxMail-container .card1 .notebook-tape {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    z-index: 4;
+    width: 104px;
+    height: 34px;
+    transform: translateX(-50%) rotate(-6deg);
+    background: url('/stickers/tape-3.webp') center / contain no-repeat;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.boxMail .boxMail-container .card1 .notebook-label {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    z-index: 4;
+    transform: translateX(-50%) rotate(-2deg);
+    padding: 5px 14px;
+    border: 1px dashed rgba(139, 90, 43, 0.5);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.65);
+    color: #8B5A2B;
+    font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+}
