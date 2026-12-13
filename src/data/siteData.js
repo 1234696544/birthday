@@ -75,7 +75,7 @@ export const littleLetter = {
   greeting: 'To 文慧：',
   paragraphs: [
     '今天不用赶路。',
-    '吃饱、睡好、被好好对待，就是今天唯一的任务。',
+    '吃饱、睡好，就是今天唯一的任务。',
   ],
   closing: '生日快乐呀，',
   signature: '',
