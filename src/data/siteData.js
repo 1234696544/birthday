@@ -77,7 +77,7 @@ export const littleLetter = {
     '今天不用赶路。',
     '吃饱、睡好，就是今天唯一的任务。',
   ],
-  closing: '生日快乐呀，',
+  closing: '生日快乐呀',
   signature: '',
   stamp: '/stickers/bear-bunny.png',
   stampAlt: '戴兔耳朵的轻松熊贴纸',
