@@ -280,7 +280,7 @@ const Scrapbook = () => {
         <span id="reasons" className="scrapbook-anchor" aria-hidden="true"></span>
         <SectionHeading id="reasons-title" {...SECTIONS.reasons} />
 
-        <div className="reason-grid">
+        <div className="reason-grid" data-reveal>
           {reasons.map((reason, index) => {
             const isFlipped = flippedCards.has(index)
 
@@ -288,8 +288,6 @@ const Scrapbook = () => {
               <div
                 className={`reason-card${isFlipped ? ' is-flipped' : ''}`}
                 key={reason.front}
-                data-reveal
-                style={{ '--delay': `${index * 60}ms` }}
               >
                 <button
                   type="button"
