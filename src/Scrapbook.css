@@ -1070,3 +1070,60 @@ html {
     pointer-events: auto;
 }
 
+/* 彻底修复苹果手机翻牌变空白 + 顶部返回栏吸顶 */
+.scrapbook-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 248, 231, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.reason-card {
+    perspective: none !important;
+}
+
+.reason-card__inner,
+.reason-card.is-flipped .reason-card__inner {
+    transform-style: flat !important;
+    -webkit-transform-style: flat !important;
+    transform: none !important;
+}
+
+.reason-card__face {
+    backface-visibility: visible !important;
+    -webkit-backface-visibility: visible !important;
+    transition: opacity 0.3s ease, transform 0.3s ease !important;
+}
+
+.reason-card__front {
+    opacity: 1 !important;
+    transform: rotate(-0.8deg) scale(1) !important;
+    z-index: 2;
+}
+
+.reason-card.is-flipped .reason-card__front {
+    opacity: 0 !important;
+    transform: scale(0.95) !important;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.reason-card__back {
+    opacity: 0 !important;
+    transform: scale(0.95) !important;
+    pointer-events: none;
+    background: linear-gradient(150deg, #B08655, #8B5A2B) !important;
+    color: #FFF8E7 !important;
+    z-index: 1;
+}
+
+.reason-card.is-flipped .reason-card__back {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    pointer-events: auto;
+    z-index: 2;
+}
+
+
