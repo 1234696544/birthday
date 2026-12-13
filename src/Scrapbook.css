@@ -1032,3 +1032,41 @@ html {
         grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
     }
 }
+
+/* 修复手机端翻牌变空白 + 顶部返回栏吸顶 */
+.scrapbook-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 248, 231, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.reason-card__inner {
+    -webkit-transform-style: preserve-3d;
+}
+
+.reason-card__front {
+    transform: rotate(-0.8deg) translateZ(1px);
+    transition: opacity 0.25s ease 0.15s;
+}
+
+.reason-card.is-flipped .reason-card__front {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.reason-card__back {
+    transform: rotateY(180deg) translateZ(1px);
+    background-color: #8B5A2B;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease 0.15s;
+}
+
+.reason-card.is-flipped .reason-card__back {
+    opacity: 1;
+    pointer-events: auto;
+}
+
