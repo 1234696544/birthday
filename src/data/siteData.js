@@ -74,11 +74,11 @@ export const littleLetter = {
   date: '轻松熊手账',
   greeting: 'To 文慧：',
   paragraphs: [
-    '今天不用赶路，也不用打卡。',
+    '今天不用赶路。',
     '吃饱、睡好、被好好对待，就是今天唯一的任务。',
   ],
   closing: '生日快乐呀，',
-  signature: '来自你的普通朋友',
+  signature: '',
   stamp: '/stickers/bear-bunny.png',
   stampAlt: '戴兔耳朵的轻松熊贴纸',
   postmark: '生日快乐',
