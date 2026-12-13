@@ -40,7 +40,6 @@
     height: 500px;
     display: flex;
     margin: 0;
-    /* 缩放值由 BookCanvas.jsx 按视口实测后写入，CSS 只负责应用。 */
     transform: scale(var(--mail-scale));
     transform-origin: center center;
     filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55));
@@ -53,8 +52,6 @@
     filter: drop-shadow(0 0 10px #FFE082);
 }
 
-/* Flip around the page's left edge without shifting it out of the notebook.
-   The cover stays inside the container on desktop and phones. */
 .boxMail .boxMail-container.book-open .card1 {
     transform: rotateY(-105deg);
 }
@@ -67,7 +64,6 @@
 
 .boxMail .boxMail-container .card1,
 .boxMail .boxMail-container .card2 {
-    /* Closed: both pages sit centred. Open: cover flips left in place. */
     position: absolute;
     top: 0;
     left: 25%;
@@ -83,7 +79,6 @@
     position: absolute;
     width: 50%;
     height: 100%;
-    /* 奶油米白到蜂蜜黄的硬壳封面 */
     background: linear-gradient(135deg, #FFF8E7 0%, #FFE9AE 55%, #F7D27C 100%);
     color: #5A3A1B;
     display: flex;
@@ -99,7 +94,6 @@
     z-index: 2;
     transform-style: preserve-3d;
     transform-origin: left center;
-    /* Maintained transition for a high-quality flip */
     transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -224,7 +218,6 @@
     fill: rgba(255, 224, 130, 0.35);
 }
 
-/* Hover effect: make the decorations slightly fade when the book is open/hovered */
 .boxMail .boxMail-container:hover .card1 .deco-shape {
     opacity: 0.5;
 }
@@ -305,7 +298,6 @@
 
     color: #6B4218;
 
-    /* Hardcover honey texture */
     background:
         radial-gradient(ellipse at 20% 20%, rgba(255, 255, 255, .55), transparent 45%),
         radial-gradient(ellipse at 80% 85%, rgba(255, 255, 255, .28), transparent 45%),
@@ -319,12 +311,9 @@
         inset -5px 0 12px rgba(139, 90, 43, .12),
         5px 0 15px rgba(0, 0, 0, .16);
 
-    /* Keep the cover painted after it flips past 90deg; hiding the back
-       made it look like it vanished. */
     backface-visibility: visible;
 }
 
-/* Plain inside cover shown once the front has flipped open. */
 .boxMail .boxMail-container .card1::after {
     content: "";
     position: absolute;
@@ -346,7 +335,6 @@
     }
 }
 
-/* Fine cover texture */
 .boxMail .boxMail-container .card1::before {
     content: "";
     position: absolute;
@@ -366,7 +354,6 @@
     z-index: 0;
 }
 
-/* Inner decorative border */
 .notebook-inner-border {
     position: absolute;
     inset: 15px;
@@ -377,7 +364,6 @@
     z-index: 1;
 }
 
-/* Notebook spine */
 .notebook-spine {
     position: absolute;
     left: 0;
@@ -414,7 +400,6 @@
         0 1px 2px rgba(255,255,255,.6);
 }
 
-/* Cover content */
 .boxMail .boxMail-container .card1 .cover-text-wrapper {
     position: relative;
     z-index: 3;
@@ -480,7 +465,6 @@
     letter-spacing: 1px;
 }
 
-/* 贴纸相框 */
 .boxMail .boxMail-container .card1 .userImg {
     position: relative;
     z-index: 3;
@@ -511,7 +495,6 @@
     mix-blend-mode: multiply;
 }
 
-/* Decorative tape */
 .notebook-tape {
     position: absolute;
     top: 25px;
@@ -527,7 +510,6 @@
     backdrop-filter: blur(2px);
 }
 
-/* Small handwritten label */
 .notebook-label {
     position: absolute;
     bottom: 35px;
@@ -542,7 +524,6 @@
     transform: rotate(-4deg);
 }
 
-/* Sparkle texture */
 .boxMail .boxMail-container .card1 .card1-decoration-sparkle {
     position: absolute;
     inset: 0;
@@ -556,7 +537,6 @@
     background-size: 18px 18px;
 }
 
-/* Decorative shapes */
 .boxMail .boxMail-container .card1 .deco-shape {
     position: absolute;
     width: 34px;
@@ -594,7 +574,7 @@
 }
 
 
-/* --- Card 2: The Outer Page Wrapper (Clean background/page texture) --- */
+/* --- Card 2: The Outer Page Wrapper --- */
 .boxMail .boxMail-container .card2 {
     position: absolute;
     top: 0;
@@ -603,7 +583,6 @@
     width: 50%;
     height: 100%;
     transform: none;
-    /* Warm ruled paper so the letter reads like a real notebook page. */
     background-color: #FFF8E7;
     background-image:
         linear-gradient(90deg, transparent 0 38px, rgba(139, 90, 43, 0.32) 38px 39px, transparent 39px),
@@ -615,7 +594,7 @@
     box-shadow: inset 8px 0 18px rgba(139, 90, 43, 0.16), 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
-/* --- The inner page (the lifted note/content) --- */
+/* --- The inner page --- */
 .boxMail .boxMail-container .card2 .card2-content {
     width: 100%;
     height: 100%;
@@ -626,13 +605,12 @@
     font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
     color: #5A3A1B;
     border-radius: 10px;
-    padding: 25px 26px 25px 52px;
+    padding: 18px 20px 16px 46px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
 }
 
-/* Lift the inner page when the cover is flipped open (hover or tap). */
 .boxMail .boxMail-container.book-open .card2-content,
 .boxMail .boxMail-container:hover .card2-content {
     transform: translate(12px, 12px);
@@ -643,40 +621,43 @@
 /* --- H3: The small heading --- */
 .boxMail .boxMail-container .card2 h3 {
     font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
-    padding: 0 0 10px 0;
+    padding: 0 0 6px 0;
     text-align: center;
-    font-size: 26px;
+    font-size: 22px;
     font-weight: 400;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     color: #8B5A2B;
     text-shadow: none;
     border-bottom: 3px dashed rgba(139, 90, 43, 0.35);
 }
 
-/* --- H2: The main message content --- */
+/* --- Main message content --- */
 .boxMail .boxMail-container .card2 .card2-message-text {
     font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
-    padding: 10px 0;
-    font-size: 19px;
-    line-height: 1.72;
+    padding: 4px 0;
+    font-size: 16px;
+    line-height: 1.62;
     flex-grow: 1;
     overflow-y: auto;
     color: #5A3A1B;
     text-shadow: none;
 }
 
+.boxMail .boxMail-container .card2 .card2-message-text p {
+    margin: 0 0 8px 0;
+}
+
 .boxMail .boxMail-container .card2 .signature {
     font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.45;
     color: #8B5A2B;
-    margin-top: 12px;
+    margin-top: 8px;
     text-align: right;
     text-shadow: none;
 }
 
-/* Scrollbar for the message (for when it overflows) */
 .boxMail .boxMail-container .card2 .card2-message-text::-webkit-scrollbar {
     width: 6px;
 }
@@ -686,7 +667,6 @@
     border-radius: 3px;
 }
 
-/* Decoration Element (optional subtle texture) */
 .boxMail .boxMail-container .card2 .card2-content .card2-decoration {
     position: absolute;
     top: 0;
@@ -699,7 +679,6 @@
     opacity: 0.8;
 }
 
-/* Corner Ribbon Effect */
 .boxMail .boxMail-container .card2 .card2-content .corner-ribbon {
     position: absolute;
     width: 0;
@@ -728,7 +707,6 @@
     border-left-color: transparent;
 }
 
-/* Subtle Confetti Dots Background Layer */
 .boxMail .boxMail-container .card2 .card2-content .confetti-dots {
     position: absolute;
     top: 0;
@@ -756,7 +734,6 @@
         height: 450px;
         display: flex;
         margin: 0;
-        /* 手机上换成更窄的版心，缩放比照样由 JS 实测 */
         transform-origin: center center;
         -webkit-perspective: 2000px;
         perspective: 2000px;
@@ -767,23 +744,33 @@
         filter: drop-shadow(0 0 10px #FFE082);
     }
 
+    .boxMail .boxMail-container .card2 .card2-content {
+        padding: 16px 18px 14px 44px;
+    }
+
     .boxMail .boxMail-container .card2 h3 {
-        font-size: 26px;
-        margin-bottom: 12px;
+        font-size: 21px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
     }
 
     .boxMail .boxMail-container .card2 .card2-message-text {
-        padding: 8px 0;
-        font-size: 22px;
-        line-height: 1.78;
+        padding: 4px 0;
+        font-size: 15px;
+        line-height: 1.56;
         flex-grow: 1;
         overflow-y: auto;
         text-shadow: none;
     }
 
+    .boxMail .boxMail-container .card2 .card2-message-text p {
+        margin: 0 0 6px 0;
+    }
+
     .boxMail .boxMail-container .card2 .signature {
-        font-size: 19px;
-        line-height: 1.5;
+        font-size: 13px;
+        line-height: 1.4;
+        margin-top: 6px;
     }
 
     .boxMail .boxMail-container .card1 .cover-title {
