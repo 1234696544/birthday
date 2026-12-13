@@ -27,7 +27,7 @@ export const person = {
 
 export const sender = {
   name: '轻松熊',
-  signature: 'Happy Birthday to 文慧 · 愿你新的一岁轻松自在 🐻',
+  signature: 'Happy Birthday · 愿你新的一岁轻松自在 🐻',
 };
 
 /* ---------------------------------------------------------------------------
@@ -298,7 +298,7 @@ export const stickerWall = [
  * ------------------------------------------------------------------------ */
 
 export const scrapbook = {
-  eyebrow: '轻松熊手账 · 生日特别版',
+  eyebrow: '',
   titleMain: '轻松熊',
   titleAccent: '手账',
   intro:
