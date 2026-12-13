@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Link } from 'react-router'
 import heartArtwork from '../assets/heart.png'
 import { notes, person, sender } from '../data/siteData'
 
@@ -60,6 +61,31 @@ const LoveLetter = () => {
 
   return (
     <main className="munna">
+      <Link
+        to="/"
+        aria-label="返回首页"
+        style={{
+          position: 'fixed',
+          top: '16px',
+          left: '16px',
+          zIndex: 9999,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '6px',
+          padding: '8px 16px',
+          borderRadius: '9999px',
+          backgroundColor: '#FFF8E7',
+          color: '#8B5A2B',
+          border: '2px solid #8B5A2B',
+          fontWeight: 600,
+          fontSize: '14px',
+          textDecoration: 'none',
+          boxShadow: '0 4px 10px rgba(139, 90, 43, 0.15)',
+        }}
+      >
+        ← 返回首页
+      </Link>
+
       <section className="munna cssletter z-10">
         <div className={`envelope ${openEnvelope ? 'active' : ''}`}>
           <button
