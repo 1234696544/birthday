@@ -23,6 +23,7 @@ const router = createBrowserRouter(createRoutesFromElements(
     <Route path='love-letter' element={<LoveLetter />} />
     <Route path='scrapbook' element={<Scrapbook />} />
     <Route path='test' element={<Test />} />
+    <Route path='*' element={<Home />} />
   </Route>
 ))
 
