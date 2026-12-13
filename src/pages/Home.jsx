@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import flag from '../assets/1.png'
 import balloonOne from '../assets/balloon1.png'
@@ -14,41 +14,16 @@ import FortuneSlip from '../components/FortuneSlip'
 import FloatingParticles from '../components/FloatingParticles'
 import { home } from '../data/siteData'
 
-// Fixed presentation values — the whole choreography is sped up with one
-// multiplier so the JavaScript and CSS timings stay in sync.
 const HOME_SPEED = 0.55
 const TITLE_TIMING = {
   topStartSeconds: 4 * HOME_SPEED,
   bottomStartSeconds: 5 * HOME_SPEED,
   stepSeconds: 0.2 * HOME_SPEED,
 }
-const DATE_TYPING_DELAY_MS = 12000 * HOME_SPEED
-const DATE_TYPING_INTERVAL_MS = 100 * HOME_SPEED
 const DECORATION_START_SECONDS = 15 * HOME_SPEED
 
 const TITLE_TOP_LETTERS = Array.from(home.titleTop)
 const TITLE_BOTTOM_LETTERS = Array.from(home.titleBottom)
-
-const DateHeart = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <path
-      fill="#B07A3F"
-      d="M18.483 16.767A8.5 8.5 0 0 1 8.118 7.081a1 1 0 0 1-.113.097c-.28.213-.63.292-1.33.45l-.635.144c-2.46.557-3.69.835-3.983 1.776c-.292.94.546 1.921 2.223 3.882l.434.507c.476.557.715.836.822 1.18c.107.345.071.717-.001 1.46l-.066.677c-.253 2.617-.38 3.925.386 4.506s1.918.052 4.22-1.009l.597-.274c.654-.302.981-.452 1.328-.452s.674.15 1.329.452l.595.274c2.303 1.06 3.455 1.59 4.22 1.01c.767-.582.64-1.89.387-4.507z"
-    />
-    <path
-      fill="#B07A3F"
-      opacity="0.5"
-      d="m9.153 5.408l-.328.588c-.36.646-.54.969-.82 1.182q.06-.045.113-.097a8.5 8.5 0 0 0 10.366 9.686l-.02-.19c-.071-.743-.107-1.115 0-1.46c.107-.344.345-.623.822-1.18l.434-.507c1.677-1.96 2.515-2.941 2.222-3.882c-.292-.941-1.522-1.22-3.982-1.776l-.636-.144c-.699-.158-1.049-.237-1.33-.45c-.28-.213-.46-.536-.82-1.182l-.327-.588C13.58 3.136 12.947 2 12 2s-1.58 1.136-2.847 3.408"
-    />
-  </svg>
-)
 
 const MailHeartIcon = () => (
   <svg className="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
@@ -71,32 +46,6 @@ const EnvelopeIcon = () => (
 
 const Home = () => {
   const [letterOpen, setLetterOpen] = useState(true)
-  const [typedDate, setTypedDate] = useState('')
-  const [dateComplete, setDateComplete] = useState(false)
-
-  useEffect(() => {
-    const characters = home.date.split('')
-    let index = 0
-    let intervalId
-
-    const delayId = window.setTimeout(() => {
-      intervalId = window.setInterval(() => {
-        if (index >= characters.length) {
-          window.clearInterval(intervalId)
-          setDateComplete(true)
-          return
-        }
-
-        index += 1
-        setTypedDate(characters.slice(0, index).join(''))
-      }, DATE_TYPING_INTERVAL_MS)
-    }, DATE_TYPING_DELAY_MS)
-
-    return () => {
-      window.clearTimeout(delayId)
-      window.clearInterval(intervalId)
-    }
-  }, [])
 
   const renderTitle = (letters, startSeconds) => letters.map((letter, index) => (
     <span key={`${letter}-${index}`} style={{ '--t': `${startSeconds + index * TITLE_TIMING.stepSeconds}s` }}>
@@ -128,26 +77,20 @@ const Home = () => {
               </div>
             </div>
 
-            <div className="date__of__birth" aria-label={home.date}>
-              {dateComplete && <DateHeart />}
-              <span>{typedDate}</span>
-              {dateComplete && <DateHeart />}
-            </div>
-
             <div className="btn flex flex-row gap-2 justify-center md:justify-start">
               <button
                 onClick={() => setLetterOpen(!letterOpen)}
                 id="btn__letter"
                 type="button"
                 aria-label={home.letterButton}
-                className='!px-4'
+                className="!px-4"
               >
                 <div className="mail flex items-center justify-center gap-2 md:text-[1rem] text-sm">
                   <MailHeartIcon />
                   <span>{home.letterButton}</span>
                 </div>
               </button>
-              <div id="FromRexon" className='!px-4'>
+              <div id="FromRexon" className="!px-4">
                 <Link to="/love-letter" aria-label={home.notesButton} className="flex items-center gap-2 md:text-[1rem] text-sm">
                   <EnvelopeIcon />
                   <span>{home.notesButton}</span>
